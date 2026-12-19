@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SSA Personal AI Intelligence</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col font-sans antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-neutral-900/90 backdrop-blur border-b border-neutral-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button id="sidebarToggle" class="p-2 hover:bg-neutral-800 rounded-lg lg:hidden text-neutral-400 hover:text-white transition">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchSubject('all')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-black text-black text-xl shadow-lg shadow-orange-500/20">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5 leading-none">
+            <span class="font-bold tracking-tight text-white text-base">SSA AI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-orange-500/20 text-orange-400 px-1.5 py-0.5 rounded border border-orange-500/30">Intelligence</span>
+          </div>
+          <span class="text-[11px] text-neutral-400 hidden sm:block">Science Scholars Academy</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="currentSubjectBadge" class="hidden sm:flex items-center gap-2 bg-neutral-800/80 border border-neutral-700/60 px-3 py-1 rounded-full text-xs font-medium text-neutral-300">
+      <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+      <span id="subjectLabel">All Departments</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="newChatBtn" title="New Session" class="flex items-center gap-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-3 py-1.5 rounded-lg text-xs font-medium border border-neutral-700 transition">
+        <i data-lucide="plus-circle" class="w-4 h-4 text-orange-400"></i>
+        <span class="hidden md:inline">New Session</span>
+      </button>
+      <button id="infoModalOpen" title="SSA Hub" class="p-2 hover:bg-neutral-800 rounded-lg text-neutral-400 hover:text-orange-400 transition">
+        <i data-lucide="info" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <div class="flex-1 flex overflow-hidden">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-neutral-900 border-r border-neutral-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+      <div class="p-4 border-b border-neutral-800 flex items-center justify-between lg:hidden">
+        <span class="font-semibold text-sm text-neutral-300">Navigation</span>
+        <button id="sidebarClose" class="p-1 text-neutral-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-4 border-b border-neutral-800">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Subject Departments</h3>
+        <div class="space-y-1" id="subjectButtons">
+          <button onclick="switchSubject('all')" data-subject="all" class="subject-btn active w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition text-left">
+            <i data-lucide="layers" class="w-4 h-4 text-neutral-400"></i>
+            <span>All Subjects & SSA Hub</span>
+          </button>
+          <button onclick="switchSubject('biology')" data-subject="biology" class="subject-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition text-left">
+            <i data-lucide="dna" class="w-4 h-4 text-emerald-400"></i>
+            <span>Biology AI</span>
+          </button>
+          <button onclick="switchSubject('chemistry')" data-subject="chemistry" class="subject-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition text-left">
+            <i data-lucide="flask-conical" class="w-4 h-4 text-sky-400"></i>
+            <span>Chemistry AI</span>
+          </button>
+          <button onclick="switchSubject('physics')" data-subject="physics" class="subject-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition text-left">
+            <i data-lucide="atom" class="w-4 h-4 text-purple-400"></i>
+            <span>Physics AI</span>
+          </button>
+          <button onclick="switchSubject('mathematics')" data-subject="mathematics" class="subject-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 transition text-left">
+            <i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i>
+            <span>Mathematics AI</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-b border-neutral-800">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2">Academic Tools</h3>
+        <button onclick="triggerQuizModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-neutral-300 hover:bg-neutral-800 transition border border-neutral-700/50">
+          <i data-lucide="check-square" class="w-4 h-4 text-orange-400"></i>
+          <span>A-Level Quiz Generator</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-neutral-400">
+          <span>Active Topics</span>
+          <button onclick="clearChatHistory()" class="text-[11px] text-neutral-500 hover:text-red-400 lowercase">clear</button>
+        </div>
+        <div id="historyList" class="space-y-1 text-sm"></div>
+      </div>
+
+      <div class="p-4 border-t border-neutral-800 bg-neutral-950/40 text-xs text-neutral-400 space-y-1">
+        <div class="font-medium text-neutral-300">Science Scholars Academy</div>
+        <div class="flex items-center gap-2">
+          <a href="https://studywithssa.com" target="_blank" class="text-orange-400 hover:underline">studywithssa.com</a>
+          <span>•</span>
+          <a href="https://youtube.com/@studywithssa" target="_blank" class="hover:underline">YouTube</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CHAT CONTAINER -->
+    <main class="flex-1 flex flex-col bg-neutral-950 overflow-hidden relative">
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 max-w-4xl w-full mx-auto">
+        <div id="welcomeScreen" class="py-10 text-center space-y-6 max-w-xl mx-auto">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-black text-3xl text-black shadow-xl shadow-orange-500/20">
+            S
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">SSA Personal AI Intelligence</h1>
+            <p class="text-sm text-neutral-400 mt-2">Your Personal Science Learning Intelligence. Biology, Chemistry, Physics, and Mathematics tutoring.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs">
+            <button onclick="sendQuickPrompt('Explain Le Chatelier\'s Principle with industrial Haber process examples.')" class="p-3 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-orange-500/50 hover:bg-neutral-800/60 transition group">
+              <span class="text-orange-400 font-semibold block mb-1">Chemistry AI</span>
+              <span class="text-neutral-300">Le Chatelier's Principle & Haber Process equilibrium.</span>
+            </button>
+            <button onclick="sendQuickPrompt('Differentiate y = (3x^2 + 5)^4 using the chain rule step by step.')" class="p-3 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-orange-500/50 hover:bg-neutral-800/60 transition group">
+              <span class="text-amber-400 font-semibold block mb-1">Mathematics AI</span>
+              <span class="text-neutral-300">Chain rule differentiation with full working.</span>
+            </button>
+            <button onclick="sendQuickPrompt('Explain the sliding filament theory of skeletal muscle contraction.')" class="p-3 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-orange-500/50 hover:bg-neutral-800/60 transition group">
+              <span class="text-emerald-400 font-semibold block mb-1">Biology AI</span>
+              <span class="text-neutral-300">Sliding filament mechanism, calcium ions, and ATP roles.</span>
+            </button>
+            <button onclick="sendQuickPrompt('What is the SSA December-January Academic Marathon and how can I enroll?')" class="p-3 rounded-xl bg-neutral-900 border border-neutral-800 hover:border-orange-500/50 hover:bg-neutral-800/60 transition group">
+              <span class="text-sky-400 font-semibold block mb-1">SSA Information Hub</span>
+              <span class="text-neutral-300">S.5 to S.6 Marathon coverage, contacts & official app.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="imagePreviewContainer" class="hidden max-w-4xl w-full mx-auto px-4 py-2">
+        <div class="relative inline-block border border-orange-500/50 rounded-xl overflow-hidden bg-neutral-900">
+          <img id="imagePreview" src="" alt="Question Attachment" class="h-20 object-cover rounded-lg">
+          <button onclick="removeAttachedImage()" class="absolute top-1 right-1 bg-black/80 hover:bg-red-600 text-white rounded-full p-1 transition">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-neutral-800/80 bg-neutral-950/80 backdrop-blur">
+        <form id="chatForm" class="max-w-4xl mx-auto flex flex-col gap-2">
+          <div class="relative flex items-end gap-2 bg-neutral-900 border border-neutral-800 focus-within:border-orange-500/70 rounded-2xl p-2 transition shadow-lg">
+            <label for="imageUpload" title="Attach Question Image" class="p-2 text-neutral-400 hover:text-orange-400 cursor-pointer rounded-xl transition hover:bg-neutral-800">
+              <i data-lucide="image-plus" class="w-5 h-5"></i>
+              <input type="file" id="imageUpload" accept="image/*" class="hidden">
+            </label>
+
+            <textarea id="chatInput" rows="1" placeholder="Ask any Biology, Chemistry, Physics, or Math problem..." class="flex-1 bg-transparent border-0 resize-none text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none max-h-36 py-2 px-1 leading-relaxed"></textarea>
+
+            <button type="button" id="stopBtn" class="hidden bg-red-600/20 hover:bg-red-600/40 text-red-400 border border-red-500/30 px-3 py-2 rounded-xl text-xs font-semibold transition">
+              Stop
+            </button>
+
+            <button type="submit" id="sendBtn" class="p-2.5 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-black font-bold rounded-xl transition shadow-md shadow-orange-500/20">
+              <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-neutral-500 px-2">
+            <span>Formula standard: <code class="text-neutral-400">$E = mc^2$</code></span>
+            <span>Science Scholars Academy • Best of Science</span>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- SSA HUB MODAL -->
+  <div id="infoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-neutral-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-orange-500 text-black font-extrabold flex items-center justify-center">S</div>
+          <h2 class="font-bold text-white text-base">Science Scholars Academy (SSA) Hub</h2>
+        </div>
+        <button onclick="toggleModal('infoModal', false)" class="text-neutral-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-neutral-300">
+        <div>
+          <h4 class="text-xs uppercase font-bold text-orange-400 tracking-wider">About SSA</h4>
+          <p class="mt-1 text-xs text-neutral-300 leading-relaxed">
+            Science Scholars Academy (SSA) provides premier digital learning, recorded masterclasses, and interactive facilitation exclusively tailored for A-Level Science students across Uganda and East Africa.
+          </p>
+        </div>
+
+        <div class="p-3 bg-neutral-950 rounded-xl border border-neutral-800 space-y-1">
+          <div class="text-xs font-bold text-white">December–January Academic Marathon</div>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            A comprehensive coverage programme for Senior Five students transitioning into Senior Six. Completes uncompleted syllabi in Biology, Chemistry, Physics, and Mathematics through live virtual rooms and recorded resource modules.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase font-bold text-orange-400 tracking-wider">Official Access Platforms</h4>
+          <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <a href="https://studywithssa.com/" target="_blank" class="p-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 flex items-center gap-2 text-neutral-200 border border-neutral-700/50">
+              <i data-lucide="globe" class="w-4 h-4 text-orange-400"></i> Website Portal
+            </a>
+            <a href="https://youtube.com/@studywithssa" target="_blank" class="p-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 flex items-center gap-2 text-neutral-200 border border-neutral-700/50">
+              <i data-lucide="youtube" class="w-4 h-4 text-red-500"></i> YouTube Lessons
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.ssascholars.app" target="_blank" class="p-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-750 flex items-center gap-2 text-neutral-200 border border-neutral-700/50">
+              <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i> Android App
+            </a>
+            <a href="https://apps.apple.com/ug/app/science-scholars-academy-ssa/id6788124610" target="_blank" class="p-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-750 flex items-center gap-2 text-neutral-200 border border-neutral-700/50">
+              <i data-lucide="apple" class="w-4 h-4 text-white"></i> iOS App Store
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbBfReE6xCSR7ku4Qz36" target="_blank" class="p-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-750 flex items-center gap-2 text-neutral-200 border border-neutral-700/50">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> WhatsApp Channel
+            </a>
+            <a href="https://youtu.be/VQr1m_-J3pg" target="_blank" class="p-2.5 rounded-lg bg-neutral-800 hover:bg-neutral-750 flex items-center gap-2 text-neutral-200 border border-neutral-700/50">
+              <i data-lucide="play-circle" class="w-4 h-4 text-amber-400"></i> App Video Tutorial
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase font-bold text-orange-400 tracking-wider">Official Leadership Contacts</h4>
+          <div class="mt-2 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between p-2 rounded-lg bg-neutral-950 border border-neutral-800">
+              <span>Alfred-SSA | UnR21</span>
+              <a href="https://wa.me/256708809766" target="_blank" class="text-orange-400 font-mono hover:underline">+256 708 809766</a>
+            </div>
+            <div class="flex items-center justify-between p-2 rounded-lg bg-neutral-950 border border-neutral-800">
+              <span>Paul Tutor</span>
+              <a href="https://wa.me/256753279592" target="_blank" class="text-orange-400 font-mono hover:underline">+256 753 279592</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ MODAL -->
+  <div id="quizModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-neutral-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-orange-500"></i>
+          <h2 class="font-bold text-white text-base">Instant A-Level Revision Quiz</h2>
+        </div>
+        <button onclick="toggleModal('quizModal', false)" class="text-neutral-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="quizConfig" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-semibold text-neutral-300 mb-1">Subject</label>
+            <select id="quizSubjectInput" class="w-full bg-neutral-950 border border-neutral-700 rounded-lg p-2.5 text-neutral-200 focus:outline-none focus:border-orange-500">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+              <option value="Mathematics">Mathematics</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-neutral-300 mb-1">Specific Topic</label>
+            <input type="text" id="quizTopicInput" placeholder="e.g. Chemical Equilibrium, Integration, Projectile Motion..." class="w-full bg-neutral-950 border border-neutral-700 rounded-lg p-2.5 text-neutral-200 focus:outline-none focus:border-orange-500">
+          </div>
+
+          <button onclick="generateQuiz()" id="generateQuizBtn" class="w-full bg-orange-500 hover:bg-orange-600 text-black font-bold py-2.5 rounded-lg transition text-sm">
+            Generate 3-Question Practice Test
+          </button>
+        </div>
+
+        <div id="quizContent" class="hidden space-y-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
